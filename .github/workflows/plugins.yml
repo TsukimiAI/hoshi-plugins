@@ -1,0 +1,112 @@
+name: plugins
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate plugins
+        run: |
+          BASE=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="--base=origin/${{ github.base_ref }}"
+          fi
+          node packages/cli/bin/hoshi-plugin.mjs validate --all $BASE
+      - name: Build and check committed dist
+        run: |
+          node packages/cli/bin/hoshi-plugin.mjs build --all
+          if ! git diff --exit-code -- plugins; then
+            echo "::error::dist 与 src 不一致，请运行 node packages/cli/bin/hoshi-plugin.mjs build --all 并提交"
+            exit 1
+          fi
+      - name: Comment install URLs
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { execSync } = require("node:child_process");
+            const base = `origin/${{ github.base_ref }}`;
+            let files = "";
+            try {
+              files = execSync(`git diff --name-only ${base}...HEAD -- plugins`, { encoding: "utf8" });
+            } catch (error) {
+              core.warning(`无法计算变更文件：${error.message}`);
+            }
+            const ids = [...new Set(
+              files
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line.startsWith("plugins/"))
+                .map((line) => line.split("/")[1])
+                .filter(Boolean)
+            )];
+            if (ids.length === 0) return;
+            const branch = encodeURIComponent(context.payload.pull_request.head.ref);
+            const lines = ids.map((id) => {
+              const treeUrl = `https://github.com/TsukimiAI/hoshi-plugins/tree/${branch}/plugins/${id}`;
+              const prUrl = `https://github.com/TsukimiAI/hoshi-plugins/pull/${{ github.event.pull_request.number }}`;
+              return `- \`${id}\`：${treeUrl} ｜ ${prUrl}`;
+            });
+            const body = `<!-- hoshi-plugins-install-urls -->\n### 安装地址\n${lines.join("\n")}\n\n以上为预览版（PR），可在星奈设置 →「插件工坊」粘贴安装；`main` 合并后自动转为正式版。`;
+            const comments = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100
+            });
+            const previous = comments.data.find((comment) =>
+              comment.body && comment.body.includes("<!-- hoshi-plugins-install-urls -->")
+            );
+            if (previous) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: previous.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body
+              });
+            }
+
+  registry:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate registry
+        run: node packages/cli/bin/hoshi-plugin.mjs registry
+      - name: Commit registry
+        run: |
+          if git diff --quiet -- registry.json; then
+            echo "registry.json 无变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json
+          git commit -m "chore: update registry.json"
+          git push
