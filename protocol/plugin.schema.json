@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TsukimiAI/hoshi-plugins/blob/main/protocol/plugin.schema.json",
+  "title": "Hoshi Plugin Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "description", "version", "permissions", "contributes"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^(?!mcp_)[a-z0-9][a-z0-9_-]{0,47}$"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "description": { "type": "string", "maxLength": 400 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "author": { "type": "string", "maxLength": 80 },
+    "hoshi": { "type": "string", "pattern": "^(\\^|~|>=|<=|>|<|=)?\\d+\\.\\d+\\.\\d+( || (\\^|~|>=|<=|>|<|=)?\\d+\\.\\d+\\.\\d+| \\*)*$" },
+    "entry": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["storage", "notify", "openExternal", "pickFiles", "listApps", "events", "ui", "network"]
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tools": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "description", "parameters"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$" },
+              "description": { "type": "string", "minLength": 1 },
+              "parameters": { "type": "object" }
+            }
+          }
+        },
+        "ui": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "slot", "title", "entry"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$" },
+              "slot": { "enum": ["workbench.rail", "pet.dock"] },
+              "title": { "type": "string", "minLength": 1, "maxLength": 24 },
+              "entry": { "type": "string", "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*\\.html$" },
+              "icon": { "type": "string", "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$" },
+              "width": { "type": "integer", "minimum": 240, "maximum": 640 },
+              "height": { "type": "integer", "minimum": 200, "maximum": 720 }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["app.ready", "chat.user_message", "chat.assistant_reply", "memory.written"] }
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "label"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,48}$" },
+          "label": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["text", "password", "textarea"] },
+          "placeholder": { "type": "string" },
+          "default": { "type": "string" },
+          "required": { "type": "boolean" },
+          "secret": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "contributes": {
+            "properties": { "ui": { "minItems": 1, "type": "array" } },
+            "required": ["ui"]
+          }
+        },
+        "required": ["contributes"]
+      },
+      "then": {
+        "properties": { "permissions": { "contains": { "const": "ui" } } }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "contributes": {
+            "properties": { "events": { "minItems": 1, "type": "array" } },
+            "required": ["events"]
+          }
+        },
+        "required": ["contributes"]
+      },
+      "then": {
+        "properties": {
+          "permissions": { "contains": { "const": "events" } },
+          "entry": { "type": "string" }
+        },
+        "required": ["entry"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "contributes": {
+            "properties": { "tools": { "minItems": 1, "type": "array" } },
+            "required": ["tools"]
+          }
+        },
+        "required": ["contributes"]
+      },
+      "then": {
+        "required": ["entry"]
+      }
+    }
+  ]
+}

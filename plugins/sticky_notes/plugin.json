@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "sticky_notes",
+  "name": "工作台便签",
+  "description": "在工作台侧栏提供一张自动保存的便签。",
+  "version": "1.0.0",
+  "author": "TsukimiAI",
+  "hoshi": ">=1.0.0",
+  "permissions": ["ui", "storage"],
+  "contributes": {
+    "tools": [],
+    "ui": [
+      {
+        "id": "board",
+        "slot": "workbench.rail",
+        "title": "便签",
+        "entry": "ui/index.html",
+        "width": 340,
+        "height": 460
+      }
+    ],
+    "events": []
+  },
+  "settings": [
+    {
+      "key": "placeholder",
+      "label": "占位提示",
+      "type": "text",
+      "default": "写点什么…"
+    }
+  ]
+}

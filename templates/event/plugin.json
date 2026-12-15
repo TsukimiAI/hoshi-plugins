@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "new_plugin",
+  "name": "新事件插件",
+  "description": "描述这个事件插件在何时做什么。",
+  "version": "0.1.0",
+  "entry": "dist/index.js",
+  "permissions": ["events"],
+  "contributes": {
+    "tools": [],
+    "ui": [],
+    "events": ["chat.user_message"]
+  },
+  "settings": []
+}

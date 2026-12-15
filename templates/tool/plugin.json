@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "new_plugin",
+  "name": "新工具插件",
+  "description": "描述这个工具插件做什么。",
+  "version": "0.1.0",
+  "entry": "dist/index.js",
+  "permissions": [],
+  "contributes": {
+    "tools": [
+      {
+        "id": "run",
+        "description": "示例工具",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string", "description": "输入文本" }
+          },
+          "required": ["text"],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui": [],
+    "events": []
+  },
+  "settings": []
+}

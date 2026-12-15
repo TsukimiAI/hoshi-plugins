@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T06:19:12.095Z",
+  "plugins": [
+    {
+      "id": "echo",
+      "name": "回声工具",
+      "description": "把输入原样返回，演示工具插件的最小结构。",
+      "author": "TsukimiAI",
+      "version": "1.0.0",
+      "hoshi": ">=1.0.0",
+      "path": "plugins/echo",
+      "permissions": [],
+      "contributes": {
+        "tools": [
+          "say"
+        ],
+        "ui": [],
+        "events": []
+      },
+      "files": {
+        "dist/index.js": "ec02fb9d9a1f30cad70510589788b7f7c652d3b7a0fe0048b167b24d20ec746d",
+        "plugin.json": "4c1fe4752cd9cd05fb3b1d72f1403c427d10a6a45f0b6a7a000e84816108ab98",
+        "src/index.js": "ec02fb9d9a1f30cad70510589788b7f7c652d3b7a0fe0048b167b24d20ec746d"
+      }
+    },
+    {
+      "id": "event_logger",
+      "name": "事件记录器",
+      "description": "订阅会话与应用事件，把最近 20 条摘要写入插件存储。",
+      "author": "TsukimiAI",
+      "version": "1.0.0",
+      "hoshi": ">=1.0.0",
+      "path": "plugins/event_logger",
+      "permissions": [
+        "events",
+        "storage",
+        "notify"
+      ],
+      "contributes": {
+        "tools": [],
+        "ui": [],
+        "events": [
+          "app.ready",
+          "chat.user_message",
+          "chat.assistant_reply",
+          "memory.written"
+        ]
+      },
+      "files": {
+        "dist/index.js": "3a136d87e3c0067c822445ac1a61d15c6b28ca9ebb46df18876f960cb4d105dc",
+        "plugin.json": "e718ddeae0bfbf691ee35b9772d1680c75e74945ceea7735fa6bd4ad5f8797d2",
+        "src/index.js": "3a136d87e3c0067c822445ac1a61d15c6b28ca9ebb46df18876f960cb4d105dc"
+      }
+    },
+    {
+      "id": "pet_todo",
+      "name": "桌宠待办",
+      "description": "综合示例：工具插件添加待办，桌宠侧栏查看列表，带设置项与本地存储。",
+      "author": "TsukimiAI",
+      "version": "1.0.0",
+      "hoshi": ">=1.0.0",
+      "path": "plugins/pet_todo",
+      "permissions": [
+        "ui",
+        "storage",
+        "notify"
+      ],
+      "contributes": {
+        "tools": [
+          "add"
+        ],
+        "ui": [
+          {
+            "id": "panel",
+            "slot": "pet.dock",
+            "title": "待办"
+          }
+        ],
+        "events": []
+      },
+      "files": {
+        "dist/index.js": "dd4f4ee78b2bd69914a25630a56e1c4db0e03abcd390db0c81af4b49c4f8a1f8",
+        "plugin.json": "f5f44eea359495af6ee18e690a39600cf469e184b5f33fede059b0bea41ed6ad",
+        "src/index.js": "dd4f4ee78b2bd69914a25630a56e1c4db0e03abcd390db0c81af4b49c4f8a1f8",
+        "ui/app.js": "5565a53194047b891f10125c1a6f2efd388f4fa9b9a3e15d73b85540efceaac1",
+        "ui/index.html": "d18f92147af1dfc0449d52ba857a844f188fd6cba7bd4a93f96aef6f185f8c66",
+        "ui/styles.css": "94fdd09ce9bb92ea40df0dc35d573b1425e61e86911479b4fec388078052cd06"
+      }
+    },
+    {
+      "id": "sticky_notes",
+      "name": "工作台便签",
+      "description": "在工作台侧栏提供一张自动保存的便签。",
+      "author": "TsukimiAI",
+      "version": "1.0.0",
+      "hoshi": ">=1.0.0",
+      "path": "plugins/sticky_notes",
+      "permissions": [
+        "ui",
+        "storage"
+      ],
+      "contributes": {
+        "tools": [],
+        "ui": [
+          {
+            "id": "board",
+            "slot": "workbench.rail",
+            "title": "便签"
+          }
+        ],
+        "events": []
+      },
+      "files": {
+        "plugin.json": "1c443eddfc7e41453de748e1b9885f46174532869a7076f10da4e04a87d534a1",
+        "ui/app.js": "a831467cb1371c67950f5c7f78ad714fa35093ba3454798e2fd049ee81f18257",
+        "ui/index.html": "5278fb041e2b95fa1d0aac6535ecd028332a4b8e29b13d8ecdb0e39b1f83cc69",
+        "ui/styles.css": "a0bdcdd1dd60871df921b47357fd47637e7765bcc78aeb0023aca053c87fbc38"
+      }
+    }
+  ]
+}

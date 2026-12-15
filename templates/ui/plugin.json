@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "new_plugin",
+  "name": "新界面插件",
+  "description": "描述这个界面插件展示什么。",
+  "version": "0.1.0",
+  "permissions": ["ui"],
+  "contributes": {
+    "tools": [],
+    "ui": [
+      {
+        "id": "panel",
+        "slot": "workbench.rail",
+        "title": "新插件",
+        "entry": "ui/index.html",
+        "width": 320,
+        "height": 360
+      }
+    ],
+    "events": []
+  },
+  "settings": []
+}

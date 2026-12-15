@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "pet_todo",
+  "name": "桌宠待办",
+  "description": "综合示例：工具插件添加待办，桌宠侧栏查看列表，带设置项与本地存储。",
+  "version": "1.0.0",
+  "author": "TsukimiAI",
+  "hoshi": ">=1.0.0",
+  "entry": "dist/index.js",
+  "permissions": ["ui", "storage", "notify"],
+  "contributes": {
+    "tools": [
+      {
+        "id": "add",
+        "description": "添加一条待办事项",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "待办内容"
+            }
+          },
+          "required": ["text"],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui": [
+      {
+        "id": "panel",
+        "slot": "pet.dock",
+        "title": "待办",
+        "entry": "ui/index.html",
+        "width": 300,
+        "height": 340
+      }
+    ],
+    "events": []
+  },
+  "settings": [
+    {
+      "key": "greeting",
+      "label": "记录提示前缀",
+      "type": "text",
+      "default": "今天也要加油",
+      "placeholder": "例如：今天也要加油"
+    },
+    {
+      "key": "maxItems",
+      "label": "最多保留条数",
+      "type": "text",
+      "default": "10",
+      "placeholder": "1-50"
+    }
+  ]
+}

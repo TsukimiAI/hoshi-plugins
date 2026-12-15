@@ -1,0 +1,9 @@
+{
+  "name": "@hoshi/plugin-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "hoshi-plugin": "./bin/hoshi-plugin.mjs"
+  }
+}

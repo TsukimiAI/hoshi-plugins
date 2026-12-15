@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "echo",
+  "name": "回声工具",
+  "description": "把输入原样返回，演示工具插件的最小结构。",
+  "version": "1.0.0",
+  "author": "TsukimiAI",
+  "hoshi": ">=1.0.0",
+  "entry": "dist/index.js",
+  "permissions": [],
+  "contributes": {
+    "tools": [
+      {
+        "id": "say",
+        "description": "回显一段文字",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "要回显的文字"
+            }
+          },
+          "required": ["text"],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui": [],
+    "events": []
+  },
+  "settings": []
+}

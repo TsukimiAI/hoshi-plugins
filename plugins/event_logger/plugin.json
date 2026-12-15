@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "event_logger",
+  "name": "事件记录器",
+  "description": "订阅会话与应用事件，把最近 20 条摘要写入插件存储。",
+  "version": "1.0.0",
+  "author": "TsukimiAI",
+  "hoshi": ">=1.0.0",
+  "entry": "dist/index.js",
+  "permissions": ["events", "storage", "notify"],
+  "contributes": {
+    "tools": [],
+    "ui": [],
+    "events": ["app.ready", "chat.user_message", "chat.assistant_reply", "memory.written"]
+  },
+  "settings": []
+}

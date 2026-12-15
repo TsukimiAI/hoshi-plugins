@@ -1,0 +1,12 @@
+{
+  "name": "hoshi-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hoshi official plugin repository",
+  "type": "module",
+  "scripts": {
+    "validate": "node packages/cli/bin/hoshi-plugin.mjs validate",
+    "build": "node packages/cli/bin/hoshi-plugin.mjs build --all",
+    "registry": "node packages/cli/bin/hoshi-plugin.mjs registry"
+  }
+}
