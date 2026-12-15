@@ -45,7 +45,21 @@ function cmdValidate(args) {
   for (const id of targets) errors.push(...checkPlugin(pluginsRoot, id));
   const base = args.values.base;
   if (base) {
+    const diff = spawnSync("git", ["diff", "--name-only", `${base}...HEAD`, "--", "plugins"], {
+      cwd: root,
+      encoding: "utf8"
+    });
+    if (diff.status !== 0) errors.push(`无法对比基线 ${base}：${(diff.stderr || "").trim()}`);
+    const changedIds = new Set(
+      (diff.stdout || "")
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line.startsWith("plugins/"))
+        .map((line) => line.split("/")[1])
+        .filter(Boolean)
+    );
     for (const id of targets) {
+      if (!changedIds.has(id)) continue;
       const current = readManifest(join(pluginsRoot, id));
       if (!current.manifest) continue;
       const shown = spawnSync("git", ["show", `${base}:plugins/${id}/plugin.json`], {

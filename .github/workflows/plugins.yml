@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install esbuild
+        run: npm install --no-save esbuild@0.24.0 --no-audit --no-fund
       - name: Validate plugins
         run: |
           BASE=""
