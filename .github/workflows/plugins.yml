@@ -64,7 +64,7 @@ jobs:
               const prUrl = `https://github.com/TsukimiAI/hoshi-plugins/pull/${{ github.event.pull_request.number }}`;
               return `- \`${id}\`：${treeUrl} ｜ ${prUrl}`;
             });
-            const body = `<!-- hoshi-plugins-install-urls -->\n### 安装地址\n${lines.join("\n")}\n\n以上为预览版（PR），可在星奈设置 →「插件工坊」粘贴安装；`main` 合并后自动转为正式版。`;
+            const body = `<!-- hoshi-plugins-install-urls -->\n### 安装地址\n${lines.join("\n")}\n\n以上为预览版（PR），可在星奈设置 →「插件工坊」粘贴安装；main 合并后自动转为正式版。`;
             const comments = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
