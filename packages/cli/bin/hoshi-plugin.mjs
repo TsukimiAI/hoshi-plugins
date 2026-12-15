@@ -113,6 +113,9 @@ function buildPlugin(id) {
       { cwd: root, encoding: "utf8" }
     );
     if (result.status !== 0) throw new Error(`${id}: esbuild 构建失败：${(result.stderr || result.stdout || "").trim()}`);
+    const built = readFileSync(out, "utf8").replace(/\r\n/g, "\n");
+    const body = built.replace(/^(?:"use strict";\n)+/, "");
+    writeFileSync(out, `"use strict";\n${body}`);
     return;
   }
   const source = join(dir, "src", "index.js");
