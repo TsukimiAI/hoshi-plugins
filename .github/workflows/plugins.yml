@@ -58,7 +58,7 @@ jobs:
                 .filter(Boolean)
             )];
             if (ids.length === 0) return;
-            const branch = encodeURIComponent(context.payload.pull_request.head.ref);
+            const branch = context.payload.pull_request.head.ref;
             const lines = ids.map((id) => {
               const treeUrl = `https://github.com/TsukimiAI/hoshi-plugins/tree/${branch}/plugins/${id}`;
               const prUrl = `https://github.com/TsukimiAI/hoshi-plugins/pull/${{ github.event.pull_request.number }}`;
