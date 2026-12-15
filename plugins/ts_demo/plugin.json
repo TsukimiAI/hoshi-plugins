@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "ts_demo",
+  "name": "TS 示例",
+  "description": "验证 esbuild 打包",
+  "version": "0.1.0",
+  "entry": "dist/index.js",
+  "permissions": [],
+  "contributes": {
+    "tools": [
+      {
+        "id": "echo",
+        "description": "回显",
+        "parameters": { "type": "object", "properties": { "text": { "type": "string" } }, "required": ["text"], "additionalProperties": false }
+      }
+    ],
+    "ui": [],
+    "events": []
+  },
+  "settings": []
+}
